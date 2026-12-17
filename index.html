@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#690b1b">
+<meta name="description" content="Il calendario dell'Avvento di Renzo, Rita e Rossana: 24 pensieri di Natale da condividere in famiglia.">
+<title>Il magico Natale di Renzo, Rita e Rossana</title>
+<style>
+:root{--red:#690b1b;--red2:#94172b;--gold:#ffd76a;--cream:#fff0ce}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 50% 0%,#b52b3c 0,#780e22 38%,#350610 100%);padding:22px 14px 40px}
+main{max-width:760px;margin:auto}
+header{text-align:center;padding:24px 14px 20px;border:1px solid #d6a94f;border-radius:20px;background:linear-gradient(145deg,#8e1428,#520817);box-shadow:0 12px 35px #21030a99}
+h1{margin:7px 0;color:var(--gold);font-size:clamp(2rem,7vw,3.2rem);text-shadow:0 0 7px #ffe9a8,0 0 18px #e6a52c}
+.subtitle{font-style:italic;color:#ffe7a4;font-size:1.2rem}
+header p{line-height:1.55;margin:12px auto 0;max-width:550px}
+.ornament{font-size:2rem;letter-spacing:10px;color:var(--gold)}
+.status{display:inline-block;margin-top:15px;padding:8px 14px;border:1px solid var(--gold);border-radius:30px;color:var(--gold);font:bold .9rem Arial,sans-serif}
+h2{text-align:center;color:var(--gold);font-size:1.45rem;margin:25px 0 8px}
+.hint{text-align:center;font:.92rem/1.5 Arial,sans-serif;color:#f8dca8;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.day{min-height:92px;border:2px solid #e6bd5d;border-radius:13px;background:linear-gradient(145deg,#b52a3e,#741021);color:var(--gold);font-family:Georgia,serif;cursor:pointer;box-shadow:0 5px 12px #26040a80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:transform .15s,filter .15s}
+.day:not(:disabled):active{transform:scale(.96)}
+.day .number{font-size:2rem;font-weight:bold;text-shadow:0 0 8px #ffe7a1}
+.day .symbol{font-size:1.15rem}
+.day small{font:.72rem Arial,sans-serif}
+.day:disabled{background:linear-gradient(145deg,#4c2630,#32151d);border-color:#76515a;color:#a98d91;cursor:not-allowed;box-shadow:none}
+.day:disabled .number{text-shadow:none}
+.day[aria-pressed="true"]{background:linear-gradient(145deg,#ffe6a0,#d69b31);color:#641020;border-color:#fff0bd}
+.day[aria-pressed="true"] .number{text-shadow:none}
+.message{margin:22px 0 0;padding:23px 18px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(145deg,#4d0714,#781022);text-align:center;min-height:155px;box-shadow:inset 0 0 25px #c28a2b22}
+.message h3{margin:0 0 12px;color:var(--gold);font-size:1.4rem}
+.message .to{color:#f6d88c;font:italic .9rem Arial,sans-serif;margin-bottom:12px}
+.message p{font-size:1.15rem;line-height:1.65;margin:0}
+footer{text-align:center;color:#f3d9a5;font: .85rem/1.6 Arial,sans-serif;margin:24px 8px 0}
+footer strong{color:var(--gold)}
+@media(max-width:390px){.grid{gap:8px}.day{min-height:80px}.day .number{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="ornament" aria-hidden="true">✦ ❄ ✦</div>
+  <h1>Il magico Natale</h1>
+  <div class="subtitle">Il calendario dell’Avvento di famiglia</div>
+  <p>Per <strong>Renzo, Rita e Rossana</strong>: 24 piccoli pensieri da scoprire giorno dopo giorno, con tutto l’affetto che rende speciale il Natale.</p>
+  <div class="status" id="status">Controllo del calendario…</div>
+</header>
+
+<h2>Apri la tua casella</h2>
+<p class="hint">Puoi aprire soltanto le caselle del giorno corrente e dei giorni già trascorsi. Le altre aspettano il loro momento.</p>
+<section class="grid" id="calendar" aria-label="Caselle del calendario dell'Avvento"></section>
+
+<section class="message" id="message" aria-live="polite">
+  <h3>Una sorpresa ti aspetta</h3>
+  <div class="to">Scegli una casella disponibile</div>
+  <p>Ogni giorno porta con sé un’occasione per condividere un pensiero, un sorriso e la gioia del Natale.</p>
+</section>
+<footer>
+  <div class="ornament" aria-hidden="true">❄ ✦ ❄</div>
+  <strong>Con affetto, Renzo e Rita</strong><br>
+  Un Natale pieno di serenità, luce e momenti da custodire.
+</footer>
+</main>
+<script>
+const messages = [
+["Per Renzo, Rita e Rossana","Il Natale comincia quando ci ritroviamo, anche solo con un pensiero, e sentiamo quanto sia bello appartenere alla stessa famiglia."],
+["Per Renzo e Rita","Essere genitori significa accompagnare, proteggere e amare. Il vostro affetto è una luce che continua a brillare, in ogni stagione."],
+["Per Rossana","Una figlia è un dono che riempie la vita di significato. Che il Natale ti porti sogni nuovi, sorrisi sinceri e tanta serenità."],
+["Per tutti e tre","Le decorazioni più belle non sono sull’albero: sono i ricordi felici, le risate e gli abbracci che rendono unica la nostra famiglia."],
+["Per Renzo","Che questo periodo ti regali la tranquillità di goderti le cose semplici e la gioia di avere accanto le persone che ami."],
+["Per Rita","Il calore di una famiglia passa anche dai piccoli gesti, dalle attenzioni e dalla cura. Che oggi ti ritorni tutto l’affetto che doni."],
+["Per Rossana","Che tu possa trovare sotto l’albero non soltanto regali, ma nuove occasioni per essere felice e realizzare ciò che desideri."],
+["Per Renzo e Rita","Il cammino dei genitori è fatto di amore paziente e presenza. Oggi concedetevi il piacere di guardare con orgoglio la famiglia che avete costruito."],
+["Per tutti e tre","Una telefonata, una tavola condivisa, una parola gentile: spesso la felicità natalizia si nasconde proprio nelle cose più normali."],
+["Per Rossana","Anche quando la vita prende strade diverse, il legame con la propria famiglia resta un posto speciale in cui ritrovare affetto."],
+["Per Renzo","Che la luce del Natale illumini i tuoi pensieri e ti conceda giornate serene, ricche di salute, affetto e gratitudine."],
+["Per Rita","Che ogni luce dell’albero sia un grazie per la tua presenza e per tutto l’amore che sai mettere nelle cose di ogni giorno."],
+["Per tutti e tre","I ricordi di famiglia sono piccoli tesori: custodiamoli, raccontiamoli e continuiamo ad aggiungerne di nuovi."],
+["Per Rossana","La tua felicità è una gioia anche per chi ti vuole bene. Ti auguriamo un Natale luminoso e un anno ricco di belle possibilità."],
+["Per Renzo e Rita","Un figlio cresce, cambia e costruisce il proprio cammino, ma l’amore dei genitori rimane una casa a cui tornare con il cuore."],
+["Per tutti e tre","Non serve che tutto sia perfetto per vivere un Natale speciale. Basta esserci, volersi bene e trovare un motivo per sorridere insieme."],
+["Per Renzo, Rita e Rossana","Il regalo più prezioso è sapere di poter contare gli uni sugli altri. Che questo pensiero vi accompagni oggi e sempre."],
+["Per Rita e Rossana","Due generazioni, esperienze diverse e un legame che attraversa il tempo: che il vostro affetto trovi sempre nuove occasioni per esprimersi."],
+["Per Renzo e Rossana","Tra genitori e figli ci sono parole, insegnamenti e ricordi che restano nel cuore. Che oggi sia un giorno per sentirsi vicini."],
+["Per tutti e tre","Che nella vostra casa non manchino mai una luce accesa, una porta aperta, una risata condivisa e la voglia di stare insieme."],
+["Per Rossana","Il Natale è anche guardare avanti con fiducia. Che i tuoi desideri trovino spazio, coraggio e occasioni per diventare realtà."],
+["Per Renzo e Rita","La famiglia è una storia scritta insieme, giorno dopo giorno. Grazie per le pagine di amore, dedizione e ricordi che continuate a custodire."],
+["Per tutti e tre","È la vigilia: lasciamo spazio alla meraviglia, alla gratitudine e alla gioia di sapere che domani sarà un giorno da condividere."],
+["Per Renzo, Rita e Rossana","Buon Natale! Che la luce di questa festa illumini la vostra famiglia. Vi auguriamo pace, serenità, salute e tanti momenti felici da vivere insieme. Con tutto il nostro affetto."]
+];
+
+const calendar = document.getElementById("calendar");
+const status = document.getElementById("status");
+const panel = document.getElementById("message");
+const now = new Date();
+const month = now.getMonth();
+const dayToday = now.getDate();
+let limit;
+if (month === 11) limit = Math.min(dayToday,24);
+else if (month > 11) limit = 24;
+else limit = 0;
+
+if (month === 11) {
+  status.textContent = `Oggi è ${dayToday} dicembre · ${limit} caselle disponibili`;
+} else if (month > 11) {
+  status.textContent = "Natale è arrivato · Tutte le caselle sono disponibili";
+} else {
+  status.textContent = "L’Avvento non è ancora iniziato · Le caselle sono chiuse";
+}
+
+for (let n=1;n<=24;n++) {
+  const button=document.createElement("button");
+  button.className="day";
+  button.type="button";
+  button.disabled=n>limit;
+  button.setAttribute("aria-label",button.disabled?`Giorno ${n}, non ancora disponibile`:`Apri la casella del giorno ${n}`);
+  button.setAttribute("aria-pressed","false");
+  button.innerHTML=button.disabled
+    ? `<span class="symbol">🔒</span><span class="number">${n}</span><small>Attendi</small>`
+    : `<span class="symbol">✦</span><span class="number">${n}</span><small>Apri</small>`;
+  button.addEventListener("click",()=>{
+    if(n>limit)return;
+    document.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-pressed","false"));
+    button.setAttribute("aria-pressed","true");
+    const [recipient,message]=messages[n-1];
+    panel.innerHTML="";
+    const title=document.createElement("h3");
+    title.textContent=`La sorpresa del ${n} dicembre`;
+    const to=document.createElement("div");
+    to.className="to";
+    to.textContent=recipient;
+    const p=document.createElement("p");
+    p.textContent=message;
+    panel.append(title,to,p);
+    panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  calendar.appendChild(button);
+}
+</script>
+</body>
+</html>
